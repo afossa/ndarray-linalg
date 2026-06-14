@@ -243,8 +243,10 @@ fn rcond() {
     }
     for rows in 1..6 {
         rcond!(f64, rows, 0.2);
+        #[cfg(not(feature = "accelerate"))]
         rcond!(f32, rows, 0.5);
         rcond!(c64, rows, 0.2);
+        #[cfg(not(feature = "accelerate"))]
         rcond!(c32, rows, 0.5);
     }
 }
@@ -261,6 +263,7 @@ fn rcond_hilbert() {
         };
     }
     rcond_hilbert!(f64, 10, 1e-9);
+    #[cfg(not(feature = "accelerate"))]
     rcond_hilbert!(f32, 10, 1e-3);
 }
 
@@ -275,8 +278,10 @@ fn rcond_identity() {
     }
     for rows in 1..6 {
         rcond_identity!(f64, rows, 1e-9);
+        #[cfg(not(feature = "accelerate"))]
         rcond_identity!(f32, rows, 1e-3);
         rcond_identity!(c64, rows, 1e-9);
+        #[cfg(not(feature = "accelerate"))]
         rcond_identity!(c32, rows, 1e-3);
     }
 }

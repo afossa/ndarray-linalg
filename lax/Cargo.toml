@@ -18,6 +18,7 @@ default = []
 netlib    = ["netlib-static"]
 openblas  = ["openblas-static"]
 intel-mkl = ["intel-mkl-static-lp64-seq"]
+accelerate = ["accelerate-src"]
 
 netlib-static = ["netlib-src/static"]
 netlib-system = ["netlib-src/system"]
@@ -60,3 +61,7 @@ version = "0.10.16"
 optional = true
 default-features = false
 features = ["cblas", "rustls"]
+
+[dependencies.accelerate-src]
+version = "0.3.2"
+optional = true

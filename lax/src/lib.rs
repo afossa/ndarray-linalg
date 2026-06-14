@@ -95,6 +95,9 @@ extern crate openblas_src as _src;
 #[cfg(any(feature = "netlib-system", feature = "netlib-static"))]
 extern crate netlib_src as _src;
 
+#[cfg(feature = "accelerate")]
+extern crate accelerate_src as _src;
+
 pub mod alloc;
 pub mod cholesky;
 pub mod eig;
